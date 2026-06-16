@@ -1,0 +1,35 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const cors_1 = __importDefault(require("cors"));
+const helmet_1 = __importDefault(require("helmet"));
+const health_js_1 = __importDefault(require("./routes/health.js"));
+const catalog_js_1 = __importDefault(require("./routes/catalog.js"));
+const styleDna_js_1 = __importDefault(require("./routes/styleDna.js"));
+const lookStudio_js_1 = __importDefault(require("./routes/lookStudio.js"));
+const events_js_1 = __importDefault(require("./routes/events.js"));
+const bookings_js_1 = __importDefault(require("./routes/bookings.js"));
+const content_js_1 = __importDefault(require("./routes/content.js"));
+const admin_js_1 = __importDefault(require("./routes/admin.js"));
+const error_js_1 = require("./middleware/error.js");
+const app = (0, express_1.default)();
+const origin = process.env.CLIENT_URL ?? "http://localhost:3000";
+app.use((0, helmet_1.default)({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+app.use((0, cors_1.default)({ origin, credentials: true }));
+app.use(express_1.default.json({ limit: "1mb" }));
+app.use("/health", health_js_1.default);
+app.use("/api/catalog", catalog_js_1.default);
+app.use("/api/style-dna", styleDna_js_1.default);
+app.use("/api/look-studio", lookStudio_js_1.default);
+app.use("/api/events", events_js_1.default);
+app.use("/api/bookings", bookings_js_1.default);
+app.use("/api/content", content_js_1.default);
+app.use("/api/admin", admin_js_1.default);
+app.use((_req, res) => {
+    res.status(404).json({ error: "Not found" });
+});
+app.use(error_js_1.errorHandler);
+exports.default = app;

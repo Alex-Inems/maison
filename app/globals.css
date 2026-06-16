@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crimson: #dc143c;
+  --color-gold: #c5a572;
+  --color-dashboard-bg: #f8f7f5;
+  --color-dashboard-sidebar: #1a1a1a;
+  --color-dashboard-border: #2a2a2a;
+  --color-dashboard-text: #a3a3a3;
+  --color-dashboard-muted: #666666;
+  --color-dashboard-hover: #2a2a2a;
+  --font-didot: "Didot", "Bodoni MT", "Libre Bodoni", serif;
+  --breakpoint-xs: 30rem;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Didot", "Bodoni MT", serif;
+  overflow-x: hidden;
+}
+
+/* Hero image: cover fill + responsive focal point per slide */
+.hero-image {
+  object-position: var(--hero-pos-mobile, center center);
+}
+
+@media (min-width: 768px) {
+  .hero-image {
+    object-position: var(--hero-pos-tablet, center center);
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-image {
+    object-position: var(--hero-pos-desktop, center center);
+  }
+}
